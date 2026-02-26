@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excellence Academy - Premier Educational Institution</title>
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --accent-green: #10b981;
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --dark-gray: #1e293b;
+            --text-gray: #64748b;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            color: var(--dark-gray);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .nav-link:hover, .nav-link.active {
+            background: var(--secondary-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-blue);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 50%, var(--accent-green) 100%);
+            color: white;
+            padding: 140px 2rem 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: float 20s ease-in-out infinite;
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+        .hero p { font-size: 1.4rem; margin-bottom: 3rem; animation: fadeInUp 1s ease 0.2s both; }
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        .cta-btn {
+            padding: 18px 36px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary { 
+            background: var(--accent-green); 
+            color: white; 
+            box-shadow: 0 10px 30px rgba(16,185,129,0.4);
+        }
+        .btn-secondary { 
+            background: transparent; 
+            color: white; 
+            border: 3px solid white;
+        }
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .stat {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .stat-number { 
+            font-size: 3.5rem; 
+            font-weight: bold; 
+            background: linear-gradient(45deg, white, rgba(255,255,255,0.7));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section:nth-child(even) { background: var(--light-bg); }
+        .section h2 {
+            font-size: 3.2rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        /* Featured Courses Carousel */
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 25px;
+            margin: 2rem 0;
+            height: 300px;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .carousel-slide {
+            min-width: 100%;
+            height: 300px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--light-bg), white);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-blue), var(--accent-green));
+        }
+        .timeline-item {
+            display: flex;
+            margin: 3rem 0;
+            position: relative;
+        }
+        .timeline-content {
+            width: 45%;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        .timeline-item:nth-child(odd) .timeline-content { margin-left: auto; }
+        .timeline-item:nth-child(even) .timeline-content { margin-right: auto; }
+
+        /* Multi-step Form */
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+        }
+        .form-step {
+            display: none;
+        }
+        .form-step.active { display: block; }
+        .progress-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+        .progress-step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .progress-step.active {
+            background: var(--accent-green);
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: var(--light-bg);
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 3px rgba(16,185,129,0.1);
+        }
+
+        /* Accordion */
+        .accordion-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        .accordion-header {
+            padding: 1.5rem;
+            background: var(--light-bg);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+        .accordion-header:hover { background: #e2e8f0; }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .accordion-content.active { max-height: 300px; padding: 1.5rem; }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 25px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.7);
+            animation: modalIn 0.3s ease forwards;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes modalIn {
+            to { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                width: 100%;
+                background: white;
+                padding: 2rem 0;
+                box-shadow: var(--shadow);
+                transition: left 0.3s ease;
+            }
+            .nav-menu.active { left: 0; }
+            .hero h1 { font-size: 3rem; }
+            .timeline::before { left: 20px; }
+            .timeline-item { flex-direction: column; }
+            .timeline-content { width: 100%; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">Excellence Academy</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active" onclick="navigate(event)">Home</a></li>
+                <li><a href="#about" class="nav-link" onclick="navigate(event)">About</a></li>
+                <li><a href="#courses" class="nav-link" onclick="navigate(event)">Courses</a></li>
+                <li><a href="#teachers" class="nav-link" onclick="navigate(event)">Teachers</a></li>
+                <li><a href="#reviews" class="nav-link" onclick="navigate(event)">Reviews</a></li>
+                <li><a href="#fees" class="nav-link" onclick="navigate(event)">Fees & Policies</a></li>
+                <li><a href="#reg-fees" class="nav-link" onclick="navigate(event)">Registration Fees</a></li>
+                <li><a href="#timings" class="nav-link" onclick="navigate(event)">Timings</a></li>
+                <li><a href="#register" class="nav-link" onclick="navigate(event)">Register</a></li>
+                <li><a href="#contact" class="nav-link" onclick="navigate(event)">Contact</a></li>
+                <li><a href="#appointment" class="nav-link" onclick="navigate(event)">Appointment</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Excellence in Education Since 1995</h1>
+            <p>World-class curriculum • Experienced faculty • Modern facilities • Proven results</p>
+            <div class="cta-buttons">
+                <a href="#appointment" class="cta-btn btn-primary" onclick="scrollTo('appointment')">📅 Book Tour</a>
+                <a href="#courses" class="cta-btn btn-secondary" onclick="scrollTo('courses')">👁️ View Courses</a>
+            </div>
+            <div class="stats-grid">
+                <div class="stat"><span class="stat-number" data-target="2850">0</span><span>Students</span></div>
+                <div class="stat"><span class="stat-number" data-target="145">0</span><span>Teachers</span></div>
+                <div class="stat"><span class="stat-number" data-target="52">0</span><span>Courses</span></div>
+                <div class="stat"><span class="stat-number" data-target="35">0</span><span>Awards</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2>About Excellence Academy</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>1995 - Foundation</h3>
+                    <p>Established with 50 students and 8 teachers in a small campus.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2005 - Expansion</h3>
+                    <p>New 10-acre campus with modern laboratories and sports facilities.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2020 - Digital Transformation</h3>
+                    <p>Smart classrooms, online learning platform, 98% digital adoption.</p>
+                </div>
+            </div>
+        </div>
+        <div class="content-grid" style="margin-top: 4rem;">
+            <div class="card">
+                <h3>🏛️ State-of-the-Art Campus</h3>
+                <p>Smart classrooms, 5 science labs, digital library with 50K+ books, Olympic-size swimming pool.</p>
+            </div>
+            <div class="card">
+                <h3>👨‍🏫 World-Class Faculty</h3>
+                <p>145 teachers with 18+ years average experience, 95% hold Master's/PhD degrees.</p>
+            </div>
+            <div class="card">
+                <h3>📈 Proven Excellence</h3>
+                <p>98.7% pass rate, #3 national ranking, 650+ students in IITs/NITs annually.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="section">
+        <h2>Courses Available</h2>
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <button class="cta-btn btn-primary" onclick="filterCourses('all')">All Courses</button>
+            <button class="cta-btn btn-secondary" onclick="filterCourses('science')">Science</button>
+            <button class="cta-btn btn-secondary" onclick="filterCourses('commerce')">Commerce</button>
+            <button class="cta-btn btn-secondary" onclick="filterCourses('arts')">Arts</button>
+        </div>
+        <div class="content-grid" id="courseGrid"></div>
+    </section>
+
+    <!-- Teachers Section -->
+    <section id="teachers" class="section">
+        <h2>Meet Our Teachers</h2>
+        <div class="content-grid" id="teacherGrid"></div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section">
+        <h2>What Parents Say</h2>
+        <div class="carousel" style="max-width: 800px; margin: 0 auto;">
+            <div class="carousel-track" id="reviewTrack"></div>
+            <button class="cta-btn" onclick="moveReviews(-1)" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%);">❮</button>
+            <button class="cta-btn" onclick="moveReviews(1)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%);">❯</button>
+        </div>
+    </section>
+
+    <!-- Fees Section -->
+    <section id="fees" class="section">
+        <h2>Fees & Policies</h2>
+        <div class="content-grid">
+            <div class="card">
+                <h3>💰 Fee Calculator</h3>
+                <div style="margin: 2rem 0;">
+                    <div style="display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #e2e8f0;">
+                        <span>Annual Tuition</span><span id="tuition">$5,200</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #e2e8f0;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" onchange="calcFees()"> Transport (+$1,200)
+                        </label><span id="transport">$0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #e2e8f0;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" onchange="calcFees()"> Lab Fees (+$450)
+                        </label><span id="lab">$0</span>
+                    </div>
+                    <div style="font-size: 1.5rem; font-weight: bold; padding-top: 1rem; color: var(--primary-blue);">
+                        Total: $<span id="total-fee">5200</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>📋 Refund Policy</h3>
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">Refund Policy <span>▼</span></div>
+                    <div class="accordion-content">
+                        <p>Full refund within 7 days of payment. 50% refund within 30 days. No refund after term starts.</p>
+                    </div>
+                </div>
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">Payment Plans <span>▼</span></div>
+                    <div class="accordion-content">
+                        <p>3 installments: 40%-30%-30% or 12 monthly payments available.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Fees -->
+    <section id="reg-fees" class="section">
+        <h2>Registration Fees</h2>
+        <div class="card" style="max-width: 600px; margin: 0 auto;">
+            <h3>One-Time Registration: $650</h3>
+            <ul style="list-style: none; padding: 2rem 0;">
+                <li style="display: flex; justify-content: space-between; padding: 1rem; background: var(--light-bg); margin-bottom: 1rem; border-radius: 10px;">
+                    <span>Application Fee</span><strong>$250</strong>
+                </li>
+                <li style="display: flex; justify-content: space-between; padding: 1rem; background: var(--light-bg); margin-bottom: 1rem; border-radius: 10px;">
+                    <span>Entrance Test</span><strong>$200</strong>
+                </li>
+                <li style="display: flex; justify-content: space-between; padding: 1rem; background: var(--light-bg); margin-bottom: 1rem; border-radius: 10px;">
+                    <span>Documentation</span><strong>$150</strong>
+                </li>
+                <li style="display: flex; justify-content: space-between; padding: 1rem; background: var(--light-bg); margin-bottom: 1rem; border-radius: 10px;">
+                    <span>Uniform & ID</span><strong>$50</strong>
+                </li>
+            </ul>
+            <h4>Required Documents:</h4>
+            <ul style="margin-top: 1rem;">
+                <li>Birth Certificate</li>
+                <li>Previous School Records</li>
+                <li>2 Passport Photos</li>
+                <li>Parent ID Proof</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Timings -->
+    <section id="timings" class="section">
+        <h2>School Timings & Calendar</h2>
+        <div class="content-grid">
+            <div class="card">
+                <h3>📅 Regular Hours</h3>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr style="background: var(--primary-blue); color: white;"><th>Day</th><th>School</th><th>Office</th></tr>
+                    <tr style="border-bottom: 1px solid #e2e8f0;"><td>Mon-Fri</td><td>8:00 AM - 3:00 PM</td><td>8:00 AM - 6:00 PM</td></tr>
+                    <tr style="border-bottom: 1px solid #e2e8f0;"><td>Saturday</td><td>8:00 AM - 12:00 PM</td><td>Closed</td></tr>
+                    <tr><td>Sunday</td><td>Holiday</td><td>Closed</td></tr>
+                </table>
+            </div>
+            <div class="card">
+                <h3>📚 Exam Schedule</h3>
+                <p>Quarterly: March, June, September, December<br>Annual: April 2026</p>
+                <h4>Upcoming Holidays 2026:</h4>
+                <ul>
+                    <li>Republic Day: Jan 26</li>
+                    <li>Holi: March 3-4</li>
+                    <li>Summer Break: May 1 - June 15</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Multi-step Registration -->
+    <section id="register" class="section">
+        <h2>Register for Joining</h2>
+        <div class="form-container">
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-step active">1</div>
+                <div class="progress-step">2</div>
+                <div class="progress-step">3</div>
+                <div class="progress-step">4</div>
+            </div>
+            <form id="multiStepForm">
+                <!-- Step 1: Student Details -->
+                <div class="form-step active" data-step="1">
+                    <h3>Step 1: Student Information</h3>
+                    <div class="form-group"><label>Student Full Name *</label><input type="text" name="studentName" required></div>
+                    <div class="form-group"><label>Date of Birth *</label><input type="date" name="dob" required></div>
+                    <div class="form-group"><label>Grade Applying For *</label>
+                        <select name="grade" required>
+                            <option value="">Select Grade</option>
+                            <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+                            <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+                            <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+                            <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Parent/Guardian Name *</label><input type="text" name="parentName" required></div>
+                    <button type="button" class="cta-btn btn-primary" onclick="nextStep(2)">Next →</button>
+                </div>
+
+                <!-- Step 2: Address -->
+                <div class="form-step" data-step="2">
+                    <h3>Step 2: Address & Contact</h3>
+                    <div class="form-group"><label>Address *</label><textarea name="address" rows="3" required></textarea></div>
+                    <div class="form-group"><label>City *</label><input type="text" name="city" required></div>
+                    <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" required></div>
+                    <div class="form-group"><label>Parent Email *</label><input type="email" name="parentEmail" required></div>
+                    <button type="button" class="cta-btn" onclick="prevStep(1)">← Previous</button>
+                    <button type="button" class="cta-btn btn-primary" onclick="nextStep(3)">Next →</button>
+                </div>
+
+                <!-- Step 3: Academic -->
+                <div class="form-step" data-step="3">
+                    <h3>Step 3: Academic Records</h3>
+                    <div class="form-group"><label>Previous School</label><input type="text" name="prevSchool"></div>
+                    <div class="form-group"><label>Last Grade %</label><input type="number" name="prevMarks" min="0" max="100"></div>
+                    <div class="form-group"><label>Extracurricular Activities</label><textarea name="activities" rows="3"></textarea></div>
+                    <button type="button" class="cta-btn" onclick="prevStep(2)">← Previous</button>
+                    <button type="button" class="cta-btn btn-primary" onclick="nextStep(4)">Next →</button>
+                </div>
+
+                <!-- Step 4: Payment -->
+                <div class="form-step" data-step="4">
+                    <h3>Step 4: Review & Payment</h3>
+                    <div style="background: var(--light-bg); padding: 2rem; border-radius: 12px; margin-bottom: 2rem;">
+                        <h4>Summary:</h4>
+                        <p id="formSummary"></p>
+                    </div>
+                    <div class="form-group"><label>Payment Method</label>
+                        <select name="payment" required>
+                            <option value="">Select Payment</option>
+                            <option>Online (Card/UPI)</option>
+                            <option>Bank Transfer</option>
+                            <option>Cheque/DD</option>
+                            <option>Installments</option>
+                        </select>
+                    </div>
+                    <button type="button" class="cta-btn" onclick="prevStep(3)">← Previous</button>
+                    <button type="submit" class="cta-btn btn-primary">✅ Submit Registration</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+        <h2>Contact Us</h2>
+        <div class="content-grid">
+            <form class="card" style="grid-column: span 1;">
+                <h3>📧 Send Message</h3>
+                <div class="form-group"><label>Name</label><input type="text" required></div>
+                <div class="form-group"><label>Email</label><input type="email" required></div>
+                <div class="form-group"><label>Phone</label><input type="tel"></div>
+                <div class="form-group"><label>Message</label><textarea rows="5" required></textarea></div>
+                <button type="submit" class="cta-btn btn-primary" style="width: 100%; margin-top: 1rem;">Send Message</button>
+            </form>
+            <div class="card" style="grid-column: span 1;">
+                <h3>📍 Excellence Academy</h3>
+                <p><strong>Address:</strong><br>123 Education Street, Academic City<br>Hyderabad, Telangana 500001</p>
+                <p><strong>Phone:</strong> +91 98765 43210<br><strong>Email:</strong> info@excellenceacademy.edu</p>
+                <p><strong>Office Hours:</strong> Mon-Sat 8 AM - 6 PM</p>
+                <div style="height: 200px; background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue)); border-radius: 15px; margin-top: 1.5rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem;">
+                    🗺️ Interactive Map (Hyderabad Academic Zone)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment -->
+    <section id="appointment" class="section">
+        <h2>Book Appointment</h2>
+        <form class="form-container">
+            <div class="form-group"><label>Preferred Date *</label><input type="date" id="appDate" min="2026-02-27" required></div>
+            <div class="form-group"><label>Time Slot *</label>
+                <select id="appTime" required>
+                    <option value="">Select Time</option>
+                    <option>9:00 AM - 10:00 AM</option>
+                    <option>10:00 AM - 11:00 AM</option>
+                    <option>11:00 AM - 12:00 PM</option>
+                    <option>2:00 PM - 3:00 PM</option>
+                    <option>3:00 PM - 4:00 PM</option>
+                    <option>4:00 PM - 5:00 PM</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Counselor</label>
+                <select>
+                    <option>Ms. Priya Sharma (Admissions)</option>
+                    <option>Mr. Raj Kumar (Academic)</option>
+                    <option>Ms. Anita Desai (Counseling)</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Your Name</label><input type="text" required></div>
+            <div class="form-group"><label>Your Email</label><input type="email" required></div>
+            <div class="form-group"><label>Phone</label><input type="tel" required></div>
+            <button type="submit" class="cta-btn btn-primary" style="width: 100%;">✅ Confirm Appointment</button>
+        </form>
+    </section>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h2>✅ Success!</h2>
+            <p id="modalMessage"></p>
+            <button class="cta-btn btn-primary" onclick="closeModal()" style="width: 100%; margin-top: 1rem;">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function navigate(event) {
+            event.preventDefault();
+            const targetId = event.target.getAttribute('href').substring(1);
+            scrollTo(targetId);
+            setActiveNav(targetId);
+            toggleMenu();
+        }
+        
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+        
+        function scrollTo(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function setActiveNav(activeId) {
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.querySelector(`[href="#${activeId}"]`).classList.add('active');
+        }
+
+        // Stats Animation
+        function animateStats() {
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                const target = parseInt(stat.dataset.target);
+                let current = 0;
+                const increment = target / 100;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current);
+                    }
+                }, 25);
+            });
+        }
+
+        // Courses Data & Filter
+        const courses = [
+            {name: 'Grade 10 CBSE Science', duration: '1 Year', fees: '$5,200', category: 'science', img: '🔬'},
+            {name: 'Grade 10 CBSE Commerce', duration: '1 Year', fees: '$4,800', category: 'commerce', img: '📊'},
+            {name: 'Grade 12 Physics (NEET)', duration: '2 Years', fees: '$10,800', category: 'science', img: '⚛️'},
+            {name: 'Grade 12 Biology (NEET)', duration: '2 Years', fees: '$10,800', category: 'science', img: '🧬'},
+            {name: 'Grade 11 Mathematics', duration: '1 Year', fees: '$5,500', category: 'science', img: '📐'},
+            {name: 'Grade 12 History', duration: '2 Years', fees: '$9,600', category: 'arts', img: '📜'},
+            {name: 'Grade 9 Foundation', duration: '1 Year', fees: '$4,200', category: 'science', img: '🎓'},
+            {name: 'Grade 11 Economics', duration: '1 Year', fees: '$5,000', category: 'commerce', img: '💹'}
+        ];
+
+        function filterCourses(category) {
+            const grid = document.getElementById('courseGrid');
+            const filtered = courses.filter(course => category === 'all' || course.category === category);
+            grid.innerHTML = filtered.map(course => `
+                <div class="card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">${course.img}</div>
+                    <h3>${course.name}</h3>
+                    <p style="color: var(--text-gray); margin: 1rem 0;">📅 ${course.duration} | 💰 ${course.fees}</p>
+                    <button class="cta-btn btn-primary" onclick="enrollCourse('${course.name}')" style="width: 100%;">Enroll Now</button>
+                </div>
+            `).join('');
+        }
+
+        // Teachers Data
+        function renderTeachers() {
+            const teachers = [
+                {name: 'Priya Sharma', subject: 'Mathematics', exp: '18 yrs', bio: 'IIT Delhi Alum | NTSE Mentor', photo: '👩‍🏫', email: 'priya@excellence.edu'},
+                {name: 'Raj Kumar', subject: 'Physics', exp: '15 yrs', bio: 'IIT Bombay | NEET Expert', photo: '👨‍🏫', email: 'raj@excellence.edu'},
+                {name: 'Anita Desai', subject: 'Biology', exp: '20 yrs', bio: 'AIIMS Topper | Medical Coach', photo: '👩‍🏫', email: 'anita@excellence.edu'},
+                {name: 'Vikram Singh', subject: 'Chemistry', exp: '12 yrs', bio: 'IIT Kanpur | JEE Advanced', photo: '👨‍🏫', email: 'vikram@excellence.edu'},
+                {name: 'Neha Patel', subject: 'English', exp: '14 yrs', bio: 'Oxford Certified | Olympiad Coach', photo: '👩‍🏫', email: 'neha@excellence.edu'},
+                {name: 'Arjun Reddy', subject: 'Computer Science', exp: '10 yrs', bio: 'Google Certified | Coding Expert', photo: '👨‍💻', email: 'arjun@excellence.edu'}
+            ];
+            
+            document.getElementById('teacherGrid').innerHTML = teachers.map(t => `
+                <div class="card" style="position: relative;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem; text-align: center;">${t.photo}</div>
+                    <h3>${t.name}</h3>
+                    <p><strong>${t.subject}</strong> | ${t.exp}</p>
+                    <p style="color: var(--text-gray); margin-bottom: 1.5rem;">${t.bio}</p>
+                    <div style="opacity: 0; transition: opacity 0.3s ease; position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); display: flex; gap: 1rem;">
+                        <a href="mailto:${t.email}" style="color: var(--secondary-blue);">✉️</a>
+                        <a href="#" style="color: var(--accent-green);">📱</a>
+                    </div>
+                </div>
+            `).join('');
+
+            // Hover effects for teachers
+            document.querySelectorAll('#teacherGrid .card').forEach((card, i) => {
+                card.addEventListener('mouseenter', () => {
+                    card.querySelector('div:last-child').style.opacity = '1';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.querySelector('div:last-child').style.opacity = '0';
+                });
+            });
+        }
+
+        // Reviews Carousel
+        let reviewIndex = 0;
+        const reviews = [
+            {quote: "My daughter scored 98% in boards! Best decision we made.", name: "Mrs. Patel", rating: 5, photo: "👩‍👧"},
+            {quote: "Teachers are exceptionally dedicated. Son got into IIT!", name: "Mr. Reddy", rating: 5, photo: "👨‍👦"},
+            {quote: "Modern facilities and personalized attention. Highly recommend!", name: "Ms. Gupta", rating: 5, photo: "👩"},
+            {quote: "From average student to state topper in 2 years!", name: "Rahul K.", rating: 5, photo: "👦"}
+        ];
+
+        function renderReviews() {
+            document.getElementById('reviewTrack').innerHTML = reviews.map(r => `
+                <div class="carousel-slide">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">${r.photo}</div>
+                    <div style="color: #fbbf24; font-size: 1.5rem; margin-bottom: 1rem;">⭐⭐⭐⭐⭐</div>
+                    <p style="font-size: 1.3rem; font-style: italic; margin-bottom: 1.5rem;">"${r.quote}"</p>
+                    <h4 style="color: var(--primary-blue);">${r.name}</h4>
+                </div>
+            `).join('');
+        }
+
+        function moveReviews(direction) {
+            reviewIndex = (reviewIndex + direction + reviews.length) % reviews.length;
+            document.getElementById('reviewTrack').style.transform = `translateX(-${reviewIndex * 100}%)`;
+        }
+
+        // Auto-scroll reviews
+        setInterval(() => moveReviews(1), 5000);
+
+        // Fees Calculator
+        function calcFees() {
+            const transport = document.querySelector('input[onchange="calcFees()"]:nth-child(1)').checked ? 1200 : 0;
+            const lab = document.querySelector('input[onchange="calcFees()"]:nth-child(2)').checked ? 450 : 0;
+            document.getElementById('transport').textContent = `$${transport}`;
+            document.getElementById('lab').textContent = `$${lab}`;
+            document.getElementById('total-fee').textContent = 5200 + transport + lab;
+        }
+
+        // Accordion
+        function toggleAccordion(element) {
+            const content = element.querySelector('.accordion-content');
+            const header = element.querySelector('.accordion-header span');
+            content.classList.toggle('active');
+            header.textContent = content.classList.contains('active') ? '▲' : '▼';
+        }
+
+        // Multi-step Form
+        let currentStep = 1;
+        function nextStep(step) {
+            document.querySelector(`[data-step="${currentStep}"]`).classList.remove('active');
+            document.querySelector(`[data-step="${step}"]`).classList.add('active');
+            document.querySelectorAll('.progress-step')[currentStep-1].classList.remove('active');
+            document.querySelectorAll('.progress-step')[step-1].classList.add('active');
+            currentStep = step;
+            saveFormData();
+        }
+        
+        function prevStep(step) {
+            document.querySelector(`[data-step="${currentStep}"]`).classList.remove('active');
+            document.querySelector(`[data-step="${step}"]`).classList.add('active');
+            document.querySelectorAll('.progress-step')[currentStep-1].classList.remove('active');
+            document.querySelectorAll('.progress-step')[step-1].classList.add('active');
+            currentStep = step;
+            saveFormData();
+        }
+
+        function saveFormData() {
+            const formData = new FormData(document.getElementById('multiStepForm'));
+            const data = Object.fromEntries(formData);
+            localStorage.setItem('registrationForm', JSON.stringify(data));
+        }
+
+        function loadFormData() {
+            const saved = localStorage.getItem('registrationForm');
+            if (saved) {
+                const data = JSON.parse(saved);
+                Object.keys(data).forEach(key => {
+                    const input = document.querySelector(`[name="${key}"]`);
+                    if (input) input.value = data[key];
+                });
+            }
+        }
+
+        // Form Summary
+        function updateSummary() {
+            const formData = Object.fromEntries(new FormData(document.getElementById('multiStepForm')));
+            document.getElementById('formSummary').innerHTML = `
+                Student: ${formData.studentName || 'N/A'}<br>
+                Grade: ${formData.grade || 'N/A'}<br>
+                Parent: ${formData.parentName || 'N/A'}
+            `;
+        }
+
+        // Modal Functions
+        function showModal(message) {
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('confirmModal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+        }
+
+        // Event Listeners
+        document.getElementById('multiStepForm').addEventListener('submit', e => {
+            e.preventDefault();
+            updateSummary();
+            showModal('Registration submitted successfully! We will contact you within 24 hours.');
+            localStorage.removeItem('registrationForm');
+            e.target.reset();
+        });
+
+        document.querySelector('#contact form').addEventListener('submit', e => {
+            e.preventDefault();
+            showModal('Thank you! Your message has been sent. We will reply within 24 hours.');
+            e.target.reset();
+        });
+
+        document.querySelector('#appointment form').addEventListener('submit', e => {
+            e.preventDefault();
+            const date = document.getElementById('appDate').value;
+            const time = document.getElementById('appTime').value;
+            showModal(`Appointment confirmed!\nDate: ${date}\nTime: ${time}`);
+            e.target.reset();
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255,255,255,1)';
+                navbar.style.boxShadow = '0 20px 40px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.background = 'rgba(255,255,255,0.98)';
+                navbar.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.card, .timeline-content').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Initialize
+        window.addEventListener('load', () => {
+            filterCourses('all');
+            renderTeachers();
+            renderReviews();
+            animateStats();
+            loadFormData();
+            updateSummary();
+        });
+
+        function enrollCourse(courseName) {
+            showModal(`Enrollment request for "${courseName}" submitted! Our counselor will contact you.`);
+        }
+    </script>
+</body>
+</html>
